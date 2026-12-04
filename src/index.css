@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Amiri", ui-serif, Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Custom styles for structured content */
+.markdown-body {
+  font-family: var(--font-sans);
+  color: #1e293b;
+  line-height: 2;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  direction: rtl;
+  text-align: right;
+}
+
+.markdown-body * {
+  max-width: 100%;
+}
+
+.markdown-body p, .markdown-body li {
+  page-break-inside: avoid;
+}
+
+.markdown-body pre {
+  display: none !important; /* Hide code blocks entirely */
+}
+
+/* Base Question Style */
+.markdown-body blockquote {
+  border-right: 8px solid #1e1b4b;
+  background: #f8fafc;
+  padding: 1.5rem 2rem;
+  margin: 3rem 0;
+  border-radius: 0.5rem;
+  border-left: 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  position: relative;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Doctor's Question (Red/Orange Theme) */
+.markdown-body blockquote.doctor-question {
+  border-right-color: #ef4444;
+  background: #fff8f8;
+  border-top-color: #fee2e2;
+  border-bottom-color: #fee2e2;
+}
+
+.markdown-body blockquote::before {
+  content: "⚖️";
+  position: absolute;
+  top: -18px;
+  right: 20px;
+  font-size: 1.6rem;
+  background: white;
+  padding: 0 10px;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+.markdown-body blockquote.doctor-question::before {
+  content: "🔥";
+}
+
+.markdown-body blockquote p {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: #1e1b4b;
+  margin-bottom: 0;
+  line-height: 1.8;
+}
+
+.markdown-body blockquote strong {
+  color: #4338ca;
+  font-weight: 900;
+  display: block;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 5px;
+}
+
+.markdown-body h1 {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #1e1b4b;
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.markdown-body h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  right: 25%;
+  height: 4px;
+  background: #1e1b4b;
+  border-radius: 2px;
+}
+
+.markdown-body h2 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #312e81;
+  margin-top: 2.5rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.markdown-body h2::before {
+  content: "◈";
+  color: #4338ca;
+}
+
+.markdown-body h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #4338ca;
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  padding-right: 1rem;
+  border-right: 3px solid #e2e8f0;
+}
+
+.markdown-body p {
+  line-height: 2;
+  margin-bottom: 1.75rem;
+  text-align: justify;
+  font-size: 1.1rem;
+  color: #334155;
+}
+
+.markdown-body strong {
+  color: #1e1b4b;
+  font-weight: 900;
+  background-color: rgba(254, 243, 199, 0.4); /* subtle yellow highlight for terms */
+  padding: 0 2px;
+}
+
+.markdown-body ul {
+  margin-bottom: 2.5rem;
+  padding-right: 1.5rem;
+  list-style: none;
+}
+
+.markdown-body ul li {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  position: relative;
+  padding-right: 1.5rem;
+}
+
+.markdown-body ul li::before {
+  content: "✦";
+  position: absolute;
+  right: 0;
+  color: #6366f1;
+  font-weight: bold;
+}
+
+/* PDF/Print Specific Styles */
+.pdf-content {
+  background: #ffffff !important;
+  color: #0d1117 !important;
+  padding: 30mm 20mm 25mm 20mm !important;
+  box-sizing: border-box !important;
+  width: 800px !important;
+  min-height: 1130px !important; /* Approx 297mm */
+  position: relative;
+  border: none !important;
+  overflow: visible !important;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Precise Full Page Royal Frame - Double Line */
+.pdf-content::after {
+  content: "";
+  position: absolute;
+  top: 6mm;
+  left: 6mm;
+  right: 6mm;
+  bottom: 8mm;
+  border: 4px double #1e1b4b;
+  pointer-events: none;
+  z-index: 1000;
+  box-sizing: border-box !important;
+}
+
+.pdf-content .markdown-body h1,
+.pdf-content .markdown-body h2,
+.pdf-content .markdown-body blockquote {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.pdf-header {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 25px !important;
+  padding-bottom: 15px !important;
+  text-align: center !important;
+  border-bottom: 2px solid #1e1b4b !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-header h1 {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.pdf-header p {
+  margin: 0 !important;
+  font-size: 14px !important;
+  color: #64748b !important;
+}
+
+.pdf-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 60px !important;
+  padding-top: 25px !important;
+  border-top: 1px solid #e2e8f0 !important;
+  font-size: 9pt !important;
+  color: #64748b !important;
+  text-align: center !important;
+  font-family: var(--font-sans);
+}
+
+.pdf-preview-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: white;
+  padding: 50px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-radius: 12px;
+}
+
+/* Hierarchical Mind Map Styling */
+.markdown-body ul ul {
+  margin-right: 2rem;
+  margin-top: 0.5rem;
+  border-right: 2px solid #e2e8f0;
+  padding-right: 1.5rem;
+}
+
+.markdown-body ul ul li::before {
+  content: "↳" !important;
+  color: #94a3b8 !important;
+  right: -20px !important;
+}
+
+.markdown-body hr {
+  margin: 2rem 0 !important;
+  border: 0 !important;
+  border-top: 2px dashed #e2e8f0 !important;
+}
+
+/* Beautiful Scholarly Table Styles inside markdown-body */
+.markdown-body table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 2.5rem 0 !important;
+  font-size: 1rem !important;
+  text-align: right !important;
+  direction: rtl !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.markdown-body th {
+  background-color: #1e1b4b !important; /* Deep Indigo */
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 1rem !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.markdown-body td {
+  padding: 0.85rem 1rem !important;
+  border: 1px solid #e2e8f0 !important;
+  line-height: 1.7 !important;
+  color: #334155 !important;
+  vertical-align: top !important;
+  background-color: #ffffff;
+}
+
+.markdown-body tr:nth-child(even) td {
+  background-color: #f8fafc !important; /* Zebra striping */
+}
+
+.markdown-body tr:hover td {
+  background-color: #f1f5f9 !important; /* Smooth Hover effect */
+}
+

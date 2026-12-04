@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Law Lecture Structurer",
+  "description": "Transforms lecture and course audio/text (including German and language courses) into organized, comprehensive study notes with clear explanations, grammar, vocabulary, and examples.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
